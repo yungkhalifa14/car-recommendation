@@ -1,0 +1,33 @@
+
+import pandas as pd
+from pulp import *
+cars = pd.read_csv('./cartablecsv.csv')
+
+wt = {'engine':2,'hp':7,'price':9,'comfort':7,'fun':5,'driveability':8,'reliability':4,'value':2,'looks':7,'design':3,'economics':5}
+prio = [wt[i] for i in wt]
+
+#cars=cars.drop('make',axis=1)
+carsnorm = cars.drop('make',axis=1) 
+
+for i in carsnorm.columns:
+    carsnorm[i]=carsnorm[i]*prio[list(carsnorm.columns).index(i)]
+
+#for i in cars.columns:
+    #cars[i]=cars[i]*prio[list(cars.columns).index(i)]
+    
+for i in cars.columns:
+    carsnorm[i]=carsnorm[i]*prio[list(carsnorm.columns).index(i)]
+
+# apply normalization techniques 
+for column in carsnorm.columns: 
+	carsnorm[column] = (carsnorm[column] - carsnorm[column].min()) / (carsnorm[column].max() - carsnorm[column].min())	 
+
+for i in carsnorm.columns:
+    carsnorm[i]=carsnorm[i]*prio[list(carsnorm.columns).index(i)]
+    
+carsnorm['mean']=[carsnorm.iloc[i].sum()/sum(prio) for i in carsnorm.index]
+carsnorm['mean'] = (carsnorm['mean'] - carsnorm['mean'].min()) / (carsnorm['mean'].max() - carsnorm['mean'].min())	
+carsnorm.sort_values(by=['mean'],ascending=0)
+carsnorm['make']=[ cars['make'].iloc[i] for i in cars.index]
+
+carsnorm.sort_values(by=['mean'],ascending=0)
