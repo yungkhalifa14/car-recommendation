@@ -31,7 +31,7 @@ def prioinput(request):
         price_quality_weight = form.cleaned_data['price_quality_weight']
         reliability_small_weight = form.cleaned_data['reliability_small_weight']
         reliability_big_weight = form.cleaned_data['reliability_big_weight']
-        cars = pd.read_csv('/Users/maksrogala/learningdjango/CarDB.csv')
+        cars = pd.read_csv('/Users/maksrogala/learningdjango/CarDB_fixed.csv')
         prio = [ovr_weight,engine_weight,gearbox_weight,drivetrain_weight,exterior_weight,visibility_weight,ergonomics_weight,ac_weight,loudness_weight,space_weight,maint_cost_weight,price_quality_weight, reliability_small_weight, reliability_big_weight]
         carsnorm = cars.copy()
         for col in carsnorm.columns[2:16]:
@@ -49,9 +49,11 @@ def prioinput(request):
         carsnorm['mean'] = (carsnorm['mean'] - carsnorm['mean'].min()) / (carsnorm['mean'].max() - carsnorm['mean'].min()) * 100 # normalize to 0-100 range
         for col in carsnorm.columns[2:16]:
             carsnorm[col] = (carsnorm[col] - carsnorm[col].min()) / (carsnorm[col].max() - carsnorm[col].min()) * 100
+        carsnorm['mean']=carsnorm['mean'].round(decimals=1)
         #carsnorm['mean'] = (carsnorm['mean'] - carsnorm['mean'].min()) / (carsnorm['mean'].max() - carsnorm['mean'].min())	
         #carsnorm.iloc[:, 2:] = carsnorm.iloc[:, 2:].round(decimals=2) # this code should apply to all columns starting from index 2
         carsnorm.columns.values[0:16] = ['make','model','ovr_weight', 'engine_weight', 'gearbox_weight', 'drivetrain_weight', 'exterior_weight', 'visibility_weight', 'ergonomics_weight', 'ac_weight', 'loudness_weight', 'space_weight', 'maint_cost_weight', 'price_quality_weight', 'reliability_small_weight', 'reliability_big_weight']
+        carsnorm = carsnorm[carsnorm.apply(lambda row: (row == 5.0).sum() / len(row) < 0.8, axis=1)]
         #carsnorm['model'] = carsnorm['model'].apply(lambda x: ' '.join(map(str, x)) if isinstance(x, list) else str(x))
         #carsnorm['model'] = carsnorm['model'].apply(lambda x: ' '.join(eval(x)) if isinstance(x, str) else str(x))
         # def fetch_car_price(make, model):

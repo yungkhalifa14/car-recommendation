@@ -18,5 +18,5 @@ with open(input_file, mode='r', newline='') as infile, open(output_file, mode='w
     for row in reader:
         if len(row) > 16:
             row[16] = fix_hyphen_in_column_17(row[16])
-        writer.writerow(row)
-
+        if row.count('5.0') < 10:
+            writer.writerow(row)
