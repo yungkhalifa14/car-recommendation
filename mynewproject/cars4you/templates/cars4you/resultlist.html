@@ -2,7 +2,7 @@
 <!DOCTYPE html> 
 <html lang="en"> 
 <head> 
-<title>TableView - Startup</title> 
+<title>Jaki samochód jest dla ciebie najbardziej odpowiedni</title> 
 <meta charset="utf-8"> 
 <meta name="viewport" content="width=device-width, initial-scale=1"> 
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"> 
@@ -12,23 +12,28 @@
 </head> 
 <body> 
 <div class="container"> 
-<h2 class="text-center"><u>20 - Startups Table</u></h2><br>			 
+<h2 class="text-center"><u>Jaki samochód jest dla ciebie najbardziej odpowiedni</u></h2><br>			 
 <table class="table table-dark table-striped">
 	<thead> 
 	<tr> 
-		<th>engine</th> 
-		<th>hp</th> 
-		<th>Price</th> 
-		<th>Comfort</th> 
-		<th>Fun</th> 
-		<th>Driveability</th> 
-		<th>Reliability</th> 
-		<th>Value</th> 
-		<th>Looks</th> 
-		<th>Design</th> 
-		<th>Economics</th> 
-		<th>Mean</th> 
-		<th>Make</th> 
+		<th>Marka</th>
+		<th><Main></Main>odel</th>
+		<th>Ogólna Ocena</th> 
+		<th>Silnik</th> 
+		<th>Skrzynia Biegów</th> 
+		<th>Napęd</th> 
+		<th>Karoseria</th> 
+		<th>Widoczność</th> 
+		<th>Ergonomia</th> 
+		<th>Klimatyzacja</th> 
+		<th>Wygłuszenie</th> 
+		<th>Przestrzeń</th> 
+		<th>Koszt utrzymania</th> 
+		<th>Jakość/Cena</th> 
+		<th>Drobne Usterki</th> 
+		<th>Duże Usterki</th> 
+		<th>Cena</th> 
+		<th>Wskaźnik</th>
 	</tr> 
 	</thead> 
 	<tbody> 
@@ -36,19 +41,24 @@
 	{% if d %} 
 	{% for i in d %} 
 	<tr> 
-		<td>{{i.engine}}</td> 
-		<td>{{i.hp}}</td> 
-		<td>{{i.price}}</td> 
-        <td>{{i.comfort}}</td>
-		<td>{{i.fun}}</td> 
-		<td>{{i.driveability}}</td>
-        <td>{{i.reliability}}</td>
-        <td>{{i.value}}</td>
-        <td>{{i.looks}}</td>
-        <td>{{i.design}}</td>
-        <td>{{i.economics}}</td>
-        <td>{{i.mean}}</td>
-        <td>{{i.make}}</td>
+		<td>{{i.make}}</td>
+		<td>{{i.model}}</td>
+		<td>{{i.ovr_weight}}</td> 
+		<td>{{i.engine_weight}}</td> 
+		<td>{{i.gearbox_weight}}</td> 
+		<td>{{i.drivetrain_weight}}</td>
+		<td>{{i.exterior_weight}}</td> 
+		<td>{{i.visibility_weight}}</td>
+		<td>{{i.ergonomics_weight}}</td>
+		<td>{{i.ac_weight}}</td>
+		<td>{{i.loudness_weight}}</td>
+		<td>{{i.space_weight}}</td>
+		<td>{{i.maint_cost_weight}}</td>
+		<td>{{i.price_quality_weight}}</td>
+		<td>{{i.reliability_small_weight}}</td>
+		<td>{{i.reliability_big_weight}}</td>
+		<td>{{i.price}}</td>
+		<td>{{i.mean}}</td>
 	</tr> 
 	{% endfor %} 
 	{% endif %} 

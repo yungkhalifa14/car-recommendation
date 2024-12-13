@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 from .models import Car
 
 # Read CSV file into a DataFrame
-csv_file_path = 'cartable.csv'
+csv_file_path = 'CarDb.csv'
 df = pd.read_csv(csv_file_path)
 
 
