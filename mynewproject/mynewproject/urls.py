@@ -25,11 +25,8 @@ urlpatterns = [
     re_path(r'^media/(?P<path>.*)$', serve, {'document_root':settings.MEDIA_ROOT}),
     re_path(r'^media/(?P<path>.*)$', serve, {'document_root':settings.STATIC_ROOT}),
     path('admin/', admin.site.urls),
-    path('',views.homepage),
-    path('about/',views.about),
-    path('posts/', include('posts.urls')),
-    path('users/', include('users.urls')),
-    path('cars4you/', include('cars4you.urls'))
+    path('',include('cars4you.urls')),
+    path('cars4you/', include('cars4you.urls')),
 ]
 
 #urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

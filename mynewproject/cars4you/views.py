@@ -54,6 +54,10 @@ def prioinput(request):
         #carsnorm.iloc[:, 2:] = carsnorm.iloc[:, 2:].round(decimals=2) # this code should apply to all columns starting from index 2
         carsnorm.columns.values[0:16] = ['make','model','ovr_weight', 'engine_weight', 'gearbox_weight', 'drivetrain_weight', 'exterior_weight', 'visibility_weight', 'ergonomics_weight', 'ac_weight', 'loudness_weight', 'space_weight', 'maint_cost_weight', 'price_quality_weight', 'reliability_small_weight', 'reliability_big_weight']
         carsnorm = carsnorm[carsnorm.apply(lambda row: (row == 5.0).sum() / len(row) < 0.8, axis=1)]
+        cols=carsnorm.columns.to_list()
+        cols = cols[-1:] + cols[:-1]
+        carsnorm = carsnorm[cols]
+
         #carsnorm['model'] = carsnorm['model'].apply(lambda x: ' '.join(map(str, x)) if isinstance(x, list) else str(x))
         #carsnorm['model'] = carsnorm['model'].apply(lambda x: ' '.join(eval(x)) if isinstance(x, str) else str(x))
         # def fetch_car_price(make, model):
@@ -80,10 +84,11 @@ def prioinput(request):
         # return HttpResponse(geeks_object)
         json_records = carsnorm.sort_values(by=['mean'], ascending=0).to_json(orient='records')
         json_records = carsnorm.sort_values(by=['mean'],ascending=0).to_json(orient ='records') 
+
         data = [] 
         data = json.loads(json_records)
         context = {'d': data}
-        print (data)
+        #print (data)
         return render(request, 'cars4you/resultlist.html', context)
     return render(request, 'cars4you/prioinput.html',{'form':form})
 

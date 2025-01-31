@@ -6,6 +6,3 @@ def homepage(request):
     return render(request, 'home.html')
 
 
-def about(request):
-    #return HttpResponse("my about page")
-    return render(request, 'about.html')
