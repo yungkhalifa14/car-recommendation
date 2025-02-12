@@ -1,13 +1,15 @@
 from django.shortcuts import render,redirect
 from . models import YourPref, Car
 from django.contrib.auth.decorators import login_required
+from django.urls import reverse
 from . import forms
 import pandas as pd
 from pulp import *
-from django.shortcuts import HttpResponse
+from django.shortcuts import HttpResponse,HttpResponseRedirect
 import json
 import requests
 from bs4 import BeautifulSoup
+
 # Create your views here.
 
 
@@ -88,12 +90,18 @@ def prioinput(request):
         data = [] 
         data = json.loads(json_records)
         context = {'d': data}
+        request.session['context']=context
         #print (data)
-        return render(request, 'cars4you/resultlist.html', context)
+        #return render(request, 'cars4you/resultlist.html', context)
+        return HttpResponseRedirect('result')
     return render(request, 'cars4you/prioinput.html',{'form':form})
+    
 
 def resultlist(request):
     # list = YourPref.objects.all()
-    return render(request, 'cars4you/resultlist.html',{'result':list})
+    context = request.session['context']
+    return render(request, 'cars4you/resultlist.html', context)
+    #return render(request, 'cars4you/resultlist.html',{'result':list})
+
 
 
