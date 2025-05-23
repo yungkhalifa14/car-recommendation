@@ -33,7 +33,7 @@ def prioinput(request):
         price_quality_weight = form.cleaned_data['price_quality_weight']
         reliability_small_weight = form.cleaned_data['reliability_small_weight']
         reliability_big_weight = form.cleaned_data['reliability_big_weight']
-        cars = pd.read_csv('/Users/maksrogala/learningdjango/CarDB_fixed.csv')
+        cars = pd.read_csv('CarDb_fixed.csv')
         prio = [ovr_weight,engine_weight,gearbox_weight,drivetrain_weight,exterior_weight,visibility_weight,ergonomics_weight,ac_weight,loudness_weight,space_weight,maint_cost_weight,price_quality_weight, reliability_small_weight, reliability_big_weight]
         carsnorm = cars.copy()
         for col in carsnorm.columns[2:16]:
