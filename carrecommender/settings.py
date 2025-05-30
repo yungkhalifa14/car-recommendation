@@ -94,8 +94,9 @@ DATABASES = {
     }
 }
 
-# Heroku: Update database configuration from $DATABASE_URL
-DATABASES['default'] = dj_database_url.config(conn_max_age=600, ssl_require=True)
+# Heroku: Update database configuration from $DATABASE_URL if present
+if 'DATABASE_URL' in os.environ:
+    DATABASES['default'] = dj_database_url.config(conn_max_age=600, ssl_require=True)
 
 
 # Password validation
