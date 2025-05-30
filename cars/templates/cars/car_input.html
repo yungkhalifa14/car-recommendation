@@ -1,0 +1,32 @@
+{% extends 'layout.html'%}
+
+{% block title%}
+    Which attributes matter to you the most?
+{% endblock %}
+
+
+{% block content %}
+    <section>
+        <form class="form-with-validation" action="{% url 'car_input' %}" method='post' enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for field in form  %}
+                <div>
+                    {{field.label}}
+                    {{field}}
+                </div>
+            {% endfor %}
+            <button class="form-submit">Submit parameters</button>
+        </form>
+    </section>
+    
+{% endblock %}
+{% comment %} {% block content %}
+    <section>
+        <h1>Attributes list and their wieght</h1>
+        <form method="input" class="form-with-validation" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form }}
+            <button class="form-submit">Add Post</button>
+        </form>
+    </section>
+{% endblock %} {% endcomment %}
