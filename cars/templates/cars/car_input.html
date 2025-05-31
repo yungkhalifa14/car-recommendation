@@ -11,35 +11,75 @@
         font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
         color: #222 !important;
       }
+      body.bg-light {
+        background-image:
+          linear-gradient(120deg, #e0e7ef 0%, #f8fafc 100%),
+          url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1500&q=80');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-blend-mode: multiply;
+        min-height: 100vh;
+      }
       /* Animation for form section fade-in */
       .form-section {
         max-width: 700px;
         margin: 2rem auto;
-        background: #f8fafc;
+        background: rgba(255,255,255,0.92);
         border-radius: 1.2rem;
-        box-shadow: 0 6px 24px rgba(99,102,241,0.10);
+        box-shadow: 0 8px 32px rgba(99,102,241,0.13);
         padding: 1.5rem 1.5rem 1rem 1.5rem;
-        border: 1px solid #e0e7ef;
+        border: 1.5px solid #b6c3d1;
+        /* Add a subtle automotive pattern overlay */
+        background-image: url('https://www.transparenttextures.com/patterns/diamond-plate.png');
+        background-repeat: repeat;
+        background-size: 180px 180px;
         animation: fadeIn 1s ease;
       }
       @keyframes fadeIn {
         from { opacity: 0; transform: translateY(40px); }
         to { opacity: 1; transform: translateY(0); }
       }
+      @keyframes slideOutRight {
+        from { opacity: 1; transform: translateX(0) scale(1); }
+        to { opacity: 0; transform: translateX(320px) translateY(-40px) scale(0.92); }
+      }
+      @keyframes slideUpIn {
+        from { opacity: 0; transform: translateY(60px) scale(0.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
       .form-title {
-        font-weight: 700;
-        font-size: 1.3rem;
+        font-weight: 800;
+        font-size: 1.5rem;
         margin-bottom: 1.2rem;
         text-align: center;
         letter-spacing: -0.5px;
-        color: #3b3b3b;
+        color: #1a237e;
+        text-shadow: 0 2px 8px #b6c3d1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .form-title::before {
+        content: '\1F697'; /* Car emoji */
+        font-size: 2rem;
+        margin-right: 0.7rem;
+        filter: drop-shadow(0 1px 2px #b6c3d1);
+      }
+      .form-title::after {
+        content: '\1F699'; /* Car emoji */
+        font-size: 2rem;
+        margin-left: 0.7rem;
+        filter: drop-shadow(0 1px 2px #b6c3d1);
       }
       .form-group {
         display: flex;
         align-items: center;
         gap: 1.5rem;
         margin-bottom: 1.1rem;
-        background: #fff;
+        border-left: 6px solid #1a237e;
+        border-right: 6px solid #3949ab;
+        background: rgba(255,255,255,0.98);
         border-radius: 0.5rem;
         box-shadow: 0 1px 4px rgba(99,102,241,0.03);
         padding: 0.7rem 1.5rem;
@@ -47,20 +87,48 @@
         width: 100%;
         min-width: 0;
       }
-      .form-group.field-step {
-        margin-bottom: 2.5rem;
+      #form-fields-wrapper {
+        position: relative;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
       }
-      .form-group.field-step + .form-group.field-step {
-        margin-top: 2.5rem;
+      .form-group.field-step {
+        position: static !important;
+        opacity: 1;
+        margin-bottom: 2.5rem;
+        min-height: 120px;
+        transition: opacity 0.375s, transform 0.375s;
+        z-index: 1;
+      }
+      .form-group.field-step.active {
+        opacity: 1 !important;
+        z-index: 2;
+        transform: translateY(0) scale(1);
+      }
+      .form-group.field-step.next {
+        opacity: 0.4;
+        z-index: 1;
+        transform: translateY(0) scale(1);
+      }
+      .form-group.field-step.inactive {
+        display: none;
       }
       .form-label {
         flex: 1 0 120px;
-        font-weight: 500;
+        font-weight: 600;
         margin-bottom: 0;
-        display: block;
-        font-size: 1rem;
-        color: #444;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.45rem;
+        color: #222;
         letter-spacing: 0.01em;
+        text-align: center;
+        min-height: 60px;
+        width: 100%;
       }
       .btn-group {
         flex-wrap: wrap;
@@ -94,22 +162,46 @@
         background: #fff;
         box-shadow: 0 0 0 0.2rem #6366f133;
       }
+      .btn-outline-primary {
+        border-color: #1a237e !important;
+        color: #1a237e !important;
+        background: #f8fafc;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      }
+      /* Color scale for rating buttons 1-10 */
+      .btn-outline-primary[value="1"], .btn-outline-primary[for$="-1"] { background: #ffebee; border-color: #e53935 !important; color: #b71c1c !important; }
+      .btn-outline-primary[value="2"], .btn-outline-primary[for$="-2"] { background: #ffebee; border-color: #ef5350 !important; color: #b71c1c !important; }
+      .btn-outline-primary[value="3"], .btn-outline-primary[for$="-3"] { background: #fff3e0; border-color: #fb8c00 !important; color: #e65100 !important; }
+      .btn-outline-primary[value="4"], .btn-outline-primary[for$="-4"] { background: #fffde7; border-color: #fbc02d !important; color: #f57c00 !important; }
+      .btn-outline-primary[value="5"], .btn-outline-primary[for$="-5"] { background: #f1f8e9; border-color: #cddc39 !important; color: #827717 !important; }
+      .btn-outline-primary[value="6"], .btn-outline-primary[for$="-6"] { background: #e8f5e9; border-color: #8bc34a !important; color: #33691e !important; }
+      .btn-outline-primary[value="7"], .btn-outline-primary[for$="-7"] { background: #e0f2f1; border-color: #26a69a !important; color: #004d40 !important; }
+      .btn-outline-primary[value="8"], .btn-outline-primary[for$="-8"] { background: #e3f2fd; border-color: #42a5f5 !important; color: #0d47a1 !important; }
+      .btn-outline-primary[value="9"], .btn-outline-primary[for$="-9"] { background: #ede7f6; border-color: #7e57c2 !important; color: #311b92 !important; }
+      .btn-outline-primary[value="10"], .btn-outline-primary[for$="-10"] { background: #e8f5e9; border-color: #43a047 !important; color: #1b5e20 !important; }
+      .btn-outline-primary.active, .btn-outline-primary:active, .btn-outline-primary:focus {
+        filter: brightness(0.95) contrast(1.1);
+        box-shadow: 0 2px 8px #b6c3d1;
+      }
       .form-submit {
         width: 100%;
-        background: linear-gradient(90deg, #6366f1 0%, #60a5fa 100%);
+        background: linear-gradient(90deg, #1a237e 0%, #3949ab 100%);
         color: #fff;
-        font-weight: 700;
+        font-weight: 800;
+        letter-spacing: 0.04em;
         border: none;
         border-radius: 0.75rem;
         padding: 1rem 0;
         font-size: 1.2rem;
         margin-top: 2rem;
-        box-shadow: 0 4px 16px rgba(99,102,241,0.10);
+        box-shadow: 0 4px 16px rgba(26,35,126,0.10);
         transition: background 0.2s, transform 0.2s;
-        letter-spacing: 0.03em;
       }
       .form-submit:hover {
-        background: linear-gradient(90deg, #60a5fa 0%, #6366f1 100%);
+        background: linear-gradient(90deg, #3949ab 0%, #1a237e 100%);
+        color: #fff;
         transform: translateY(-2px) scale(1.04);
       }
       .text-danger.small.mt-1 {
@@ -118,27 +210,62 @@
       }
       /* --- Live summary panel styles --- */
       .summary-panel {
-        background: #fff;
-        border-radius: 1.1rem;
-        box-shadow: 0 2px 12px rgba(99,102,241,0.07);
-        border: 1px solid #e0e7ef;
+        background: rgba(255,255,255,0.97);
+        border: 2px solid #1a237e;
+        box-shadow: 0 4px 24px rgba(26,35,126,0.10);
         padding: 1.2rem 1.2rem 1.2rem 1.2rem;
         margin-left: 2.5rem;
         min-width: 260px;
         max-width: 320px;
-        min-height: 120px;
-        max-height: 320px;
+        min-height: 320px;
+        max-height: 90vh;
         height: auto;
+        overflow-y: auto;
         position: sticky;
         top: 2rem;
         transition: box-shadow 0.2s;
       }
+      .summary-panel-fixed {
+        position: fixed;
+        top: 50%;
+        right: 40px;
+        transform: translateY(-50%);
+        z-index: 100;
+        background: rgba(255,255,255,0.97);
+        border: 2px solid #1a237e;
+        box-shadow: 0 4px 24px rgba(26,35,126,0.10);
+        padding: 1.2rem 1.2rem 1.2rem 1.2rem;
+        min-width: 260px;
+        max-width: 320px;
+        min-height: 320px;
+        max-height: 90vh;
+        height: auto;
+        overflow-y: auto;
+        transition: box-shadow 0.2s;
+        display: block;
+      }
+      @media (max-width: 1200px) {
+        .summary-panel-fixed {
+          right: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          max-width: 95vw;
+        }
+      }
+      @media (max-width: 991px) {
+        .summary-panel-fixed {
+          position: static;
+          margin: 2.5rem auto 0 auto;
+          max-width: 100%;
+          transform: none;
+        }
+      }
       .summary-title {
+        color: #1a237e;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-shadow: 0 1px 4px #b6c3d1;
         font-size: 1.08rem;
-        font-weight: 600;
-        color: #6366f1;
-        margin-bottom: 1.1rem;
-        letter-spacing: 0.01em;
       }
       .summary-list {
         list-style: none;
@@ -150,9 +277,19 @@
         justify-content: space-between;
         align-items: center;
         padding: 0.45rem 0.2rem;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px dashed #b6c3d1;
         font-size: 1.01rem;
         color: #222;
+      }
+      .summary-list li.summary-animate {
+        animation: summaryHighlight 0.7s cubic-bezier(0.4,0,0.2,1);
+        background: linear-gradient(90deg, #e3eaff 0%, #c7d2fe 100%);
+        border-radius: 0.5em;
+      }
+      @keyframes summaryHighlight {
+        0% { background: #e3eaff; color: #3949ab; transform: scale(1.08); }
+        60% { background: #c7d2fe; color: #1a237e; transform: scale(1.04); }
+        100% { background: none; color: inherit; transform: scale(1); }
       }
       .summary-label {
         color: #444;
@@ -164,19 +301,79 @@
         font-weight: 600;
         font-size: 1.05rem;
       }
-      @media (max-width: 991px) {
-        .summary-panel {
-          margin-left: 0;
-          margin-top: 2.5rem;
-          max-width: 100%;
+      .main-center-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin: 0 auto;
+      }
+      @media (min-width: 992px) {
+        .main-center-panel {
+          max-width: 700px;
         }
+      }
+      .row.w-100 {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 0;
+        width: 100%;
+      }
+      .col-lg-7.col-md-10.d-flex.justify-content-center.align-items-center.mx-auto {
+        float: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .col-lg-4.col-md-10.d-flex.align-items-start.justify-content-end {
+        max-width: 340px;
+        margin-left: 0;
+        margin-right: 0;
+        float: none;
+        /* Hide the right panel on large screens for centering */
+        display: none !important;
+      }
+      @media (max-width: 991px) {
+        .col-lg-4.col-md-10.d-flex.align-items-start.justify-content-end {
+          display: none !important;
+        }
+      }
+      .form-group.field-step.anim-out-right {
+        /* Use keyframes for both fade and slide */
+        animation: slideOutRight 0.38s cubic-bezier(0.4,0,0.2,1) forwards !important;
+        pointer-events: none;
+        z-index: 2;
+        transition: none !important;
+      }
+      .form-group.field-step.anim-in-up {
+        animation: slideUpIn 0.38s cubic-bezier(0.4,0,0.2,1) forwards !important;
+        z-index: 2;
+        /* Remove static transition, let animation handle it */
+      }
+      .form-group.field-step.pre-in-up {
+        opacity: 0.2;
+        transform: translateY(60px) scale(0.96);
+        z-index: 1;
+      }
+      .field-icon {
+        font-size: 2.3rem;
+        margin-bottom: 0.5rem;
+        min-height: 2.5rem;
+        text-align: center;
+        width: 100%;
+        user-select: none;
       }
     </style>
 </head>
 <body class="bg-light">
       <div class="container-fluid" style="min-height: 100vh; display: flex; align-items: center; justify-content: center;">
         <div class="row w-100" style="display: flex; align-items: flex-start; justify-content: center; gap: 0;">
-          <div class="col-lg-7 col-md-10 d-flex justify-content-center align-items-center mx-auto" style="float: none;">
+          <div class="col-lg-7 col-md-10 d-flex justify-content-center align-items-center mx-auto main-center-panel">
             <section class="form-section mb-4 w-100">
               <div class="form-title">Które cechy samochodu są dla Ciebie najważniejsze?</div>
               <form class="form-with-validation" id="car-form" action="{% url 'car_input' %}" method='post' enctype="multipart/form-data">
@@ -185,11 +382,12 @@
                     {% for field in form %}
                       {% if field.name != 'ovr_weight' %}
                       <div class="form-group field-step" id="field-step-{{ forloop.counter0 }}" style="display: none; opacity: 0.5; flex-direction: column; transition: opacity 0.375s, transform 0.375s;">
+                        <div class="field-icon" style="display:flex; justify-content:center; align-items:center; margin-bottom:0.5rem; font-size:2.3rem; min-height:2.5rem;"></div>
                         <label class="form-label mb-3" for="{{ field.id_for_label }}">{{ field.label }}</label>
                         <div class="btn-group d-flex justify-content-center" role="group" aria-label="Wybierz wartość">
                           {% for i in "12345678910"|make_list %}
                             {% if forloop.counter <= 10 %}
-                              <input type="radio" class="btn-check" name="{{ field.name }}" id="{{ field.name }}-{{ forloop.counter }}" value="{{ forloop.counter }}" autocomplete="off" {% if field.value|stringformat:'s' == forloop.counter|stringformat:'s' %}checked{% elif not field.value and forloop.counter == 5 %}checked{% endif %} data-label="{{ field.label }}">
+                              <input type="radio" class="btn-check" name="{{ field.name }}" id="{{ field.name }}-{{ forloop.counter }}" value="{{ forloop.counter }}" autocomplete="off"{% if field.value|stringformat:'s' == forloop.counter|stringformat:'s' %} checked{% endif %} data-label="{{ field.label }}">
                               <label class="btn btn-outline-primary px-3 py-2 mx-1" for="{{ field.name }}-{{ forloop.counter }}">{{ forloop.counter }}</label>
                             {% endif %}
                           {% endfor %}
@@ -201,40 +399,41 @@
                       {% endif %}
                     {% endfor %}
                   </div>
-                  <button class="form-submit mt-4">Wyślij parametry</button>
+                  <button class="form-submit mt-4">Przejdź do rekomendacji</button>
+                  <button id="restart-form-btn" type="button" class="btn btn-secondary w-100 mt-3" style="display:none; font-weight:700; font-size:1.08rem;">Wypełnij od nowa</button>
               </form>
             </section>
           </div>
-          <div class="col-lg-4 col-md-10 d-flex align-items-start justify-content-end" style="margin-left: 0; margin-right: 0; float: none; max-width: 340px;">
-            <aside id="live-summary-panel" class="summary-panel w-100" style="margin-top:2rem; min-height:320px; max-height:none; height:auto; max-width: 340px;">
-              <h5 class="summary-title mb-3">Twój wybór</h5>
-              <ul id="summary-list" class="summary-list mb-0" style="font-size:1.08rem;"></ul>
-            </aside>
-          </div>
+          <!-- Right summary panel, fixed to far right -->
+          <aside id="live-summary-panel" class="summary-panel summary-panel-fixed w-100">
+            <h5 class="summary-title mb-3">Twój wybór</h5>
+            <ul id="summary-list" class="summary-list mb-0" style="font-size:1.08rem;"></ul>
+          </aside>
         </div>
       </div>
       <script>
         document.addEventListener('DOMContentLoaded', function() {
           const steps = document.querySelectorAll('.field-step');
           let current = 0;
-          function showSteps(prev) {
+          function showSteps() {
             steps.forEach((el, idx) => {
-              el.style.transition = 'opacity 0.375s, transform 0.375s';
+              el.classList.remove('active', 'next', 'inactive', 'anim-out-right', 'anim-in-up', 'pre-in-up');
               if (idx === current) {
+                el.classList.add('active');
                 el.style.display = 'flex';
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0) scale(1)';
-                el.style.zIndex = 2;
+                // Remove inline opacity/transform so animation works
+                el.style.opacity = '';
+                el.style.transform = '';
               } else if (idx === current + 1) {
+                el.classList.add('next', 'pre-in-up');
                 el.style.display = 'flex';
-                el.style.opacity = '0.4';
-                el.style.transform = prev === 'up' ? 'translateY(-40px) scale(0.96)' : 'translateY(60px) scale(0.96)';
-                el.style.zIndex = 1;
+                el.style.opacity = '';
+                el.style.transform = '';
               } else {
+                el.classList.add('inactive');
                 el.style.display = 'none';
-                el.style.opacity = '0.5';
-                el.style.transform = 'translateY(0) scale(1)';
-                el.style.zIndex = 0;
+                el.style.opacity = '';
+                el.style.transform = '';
               }
             });
           }
@@ -246,16 +445,40 @@
           const fieldNames = Array.from(document.querySelectorAll('.field-step')).map(f => f.querySelector('input[type="radio"]').name);
           let selectedValues = {};
 
-          function updateSummary() {
+          function updateSummary(changedIdx) {
             summaryList.innerHTML = '';
             fieldNames.forEach((name, idx) => {
               if (selectedValues[name]) {
                 const li = document.createElement('li');
-                li.innerHTML = `<span style="font-weight:500; color:#444;">${fieldLabels[idx]}:</span> <span style="color:#6366f1; font-weight:600;">${selectedValues[name]}</span>`;
+                li.innerHTML = `<span style="font-weight:500; color:#444;">${fieldLabels[idx]}:</span> <span class="summary-value">${selectedValues[name]}</span>`;
+                if (changedIdx === idx) {
+                  li.classList.add('summary-animate');
+                  // Remove animation class after animation ends
+                  li.addEventListener('animationend', () => li.classList.remove('summary-animate'));
+                }
                 summaryList.appendChild(li);
               }
             });
           }
+
+          const restartBtn = document.getElementById('restart-form-btn');
+          function resetFormToStart() {
+            // Reset all radios to default (5) and clear selectedValues
+            steps.forEach((step, idx) => {
+              const radios = step.querySelectorAll('input[type="radio"]');
+              radios.forEach(radio => {
+                radio.checked = false;
+                if (radio.value === '5') radio.checked = true;
+              });
+            });
+            selectedValues = {};
+            // Set current to 0 and update UI
+            current = 0;
+            showSteps();
+            updateSummary();
+            restartBtn.style.display = 'none';
+          }
+          restartBtn.addEventListener('click', resetFormToStart);
 
           steps.forEach((step, idx) => {
             step.addEventListener('click', function(e) {
@@ -263,32 +486,38 @@
                 if (e.target.type === 'radio') {
                   // Save value for summary
                   selectedValues[e.target.name] = e.target.value;
-                  updateSummary();
-                  // Animate fade out and move up of current
-                  step.style.opacity = '0';
-                  step.style.transform = 'translateY(-40px) scale(0.96)';
-                  // Animate next step to move up and fade in
+                  // Find which summary index to animate
+                  const changedIdx = fieldNames.findIndex(n => n === e.target.name);
+                  updateSummary(changedIdx);
+                  // Animate current field out to right
+                  step.classList.add('anim-out-right');
+                  // Animate next field in (slide up)
                   if (steps[current + 1]) {
-                    steps[current + 1].style.display = 'flex';
-                    steps[current + 1].style.opacity = '0.2';
-                    steps[current + 1].style.transform = 'translateY(60px) scale(0.96)';
-                    setTimeout(() => {
-                      steps[current + 1].style.opacity = '0.4';
-                      steps[current + 1].style.transform = 'translateY(0) scale(1)';
-                    }, 10);
+                    const nextStep = steps[current + 1];
+                    nextStep.classList.remove('pre-in-up');
+                    nextStep.classList.add('anim-in-up');
+                    nextStep.style.display = 'flex';
                   }
                   setTimeout(() => {
+                    step.classList.remove('anim-out-right');
+                    if (steps[current + 1]) {
+                      steps[current + 1].classList.remove('anim-in-up');
+                    }
                     current = Math.min(current + 1, steps.length - 1);
-                    showSteps('up');
-                  }, 330);
+                    showSteps();
+                    // If last field, show restart button
+                    if (current === steps.length - 1) {
+                      restartBtn.style.display = 'block';
+                    }
+                  }, 380);
                 }
               }
             });
-            // Also update summary on page load for default checked
-            const checked = step.querySelector('input[type="radio"]:checked');
-            if (checked) {
-              selectedValues[checked.name] = checked.value;
-            }
+            // Remove pre-filling of selectedValues on page load
+            // const checked = step.querySelector('input[type="radio"]:checked');
+            // if (checked) {
+            //   selectedValues[checked.name] = checked.value;
+            // }
           });
           updateSummary();
         });
