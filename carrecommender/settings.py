@@ -32,17 +32,18 @@ environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = env('SECRET_KEY')  # Remove default fallback for production safety
+SECRET_KEY = env('SECRET_KEY', default='dev-insecure-key')  # Allow default for local dev
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = env('DEBUG', default=True)  # Enable debug for local dev
 
-# Set allowed hosts for production (replace with your actual Heroku app domain and any custom domains)
+# Set allowed hosts for production and development
 ALLOWED_HOSTS = [
     'car-recommender.herokuapp.com',
     'car-recommender-bc14d8c20c68.herokuapp.com',
     'localhost',
-    '127.0.0.1'
+    '127.0.0.1',
+    '[::1]'
 ]
 
 
