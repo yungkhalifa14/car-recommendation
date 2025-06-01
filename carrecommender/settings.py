@@ -38,7 +38,12 @@ SECRET_KEY = env('SECRET_KEY')  # Remove default fallback for production safety
 DEBUG = False
 
 # Set allowed hosts for production (replace with your actual Heroku app domain and any custom domains)
-ALLOWED_HOSTS = ['car-recommender.herokuapp.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = [
+    'car-recommender.herokuapp.com',
+    'car-recommender-bc14d8c20c68.herokuapp.com',
+    'localhost',
+    '127.0.0.1'
+]
 
 
 # Application definition
