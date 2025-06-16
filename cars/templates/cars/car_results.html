@@ -1,61 +1,231 @@
 {# cars/templates/cars/car_results.html -- Car results table for the 'cars' app #}
-{% extends 'layout.html' %}
-
-{% block title %}
-    Jaki samochód jest dla ciebie najbardziej odpowiedni
-{% endblock %}
-
-{% block content %}
-<div>
-<h2 class="text-center"><u>Jaki samochód jest dla ciebie najbardziej odpowiedni</u></h2><br>            
-<table class="table table-dark table-striped">
-    <thead> 
-    <tr> 
-        <th>Marka</th>
-        <th>Model</th>
-        <th>Wskaźnik</th> 
-        <th>Silnik</th> 
-        <th>Skrzynia Biegów</th> 
-        <th>Napęd</th> 
-        <th>Karoseria</th> 
-        <th>Widoczność</th> 
-        <th>Ergonomia</th> 
-        <th>Klimatyzacja</th> 
-        <th>Wygłuszenie</th> 
-        <th>Przestrzeń</th> 
-        <th>Koszt utrzymania</th> 
-        <th>Jakość/Cena</th> 
-        <th>Drobne Usterki</th> 
-        <th>Duże Usterki</th> 
-        <th>Cena</th> 
-    </tr> 
-    </thead> 
-    <tbody> 
-    {% csrf_token %}
-    {% if d %} 
-    {% for i in d %} 
-    <tr> 
-        <td>{{i.make}}</td>
-        <td>{{i.model}}</td>
-        <td>{{i.mean}}</td>
-        <td>{{i.engine_weight}}</td> 
-        <td>{{i.gearbox_weight}}</td> 
-        <td>{{i.drivetrain_weight}}</td>
-        <td>{{i.exterior_weight}}</td> 
-        <td>{{i.visibility_weight}}</td>
-        <td>{{i.ergonomics_weight}}</td>
-        <td>{{i.ac_weight}}</td>
-        <td>{{i.loudness_weight}}</td>
-        <td>{{i.space_weight}}</td>
-        <td>{{i.maint_cost_weight}}</td>
-        <td>{{i.price_quality_weight}}</td>
-        <td>{{i.reliability_small_weight}}</td>
-        <td>{{i.reliability_big_weight}}</td>
-        <td>{{i.price}}</td>
-    </tr> 
-    {% endfor %} 
-    {% endif %} 
-    </tbody> 
-</table> 
-</div>
-{% endblock %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaki samochód jest dla ciebie najbardziej odpowiedni</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        background: url('https://autoshowmedia.pl/uploads/18b6ustyqdtwc8wcwo.jpg') center center/cover no-repeat fixed;
+        background-blend-mode: multiply;
+        background-color: #f8fafc;
+        color: #222;
+        min-height: 100vh;
+      }
+      .results-header {
+        font-weight: 800;
+        color: #1a237e;
+        text-shadow: 0 2px 8px #b6c3d1;
+        margin-top: 2rem;
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.01em;
+      }
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+        padding: 2rem 0.2rem;
+      }
+      .table-responsive {
+        border-radius: 1.2rem;
+        box-shadow: 0 4px 24px rgba(26,35,126,0.10);
+        background: rgba(255,255,255,0.15); /* semi-transparent white */
+        padding: 0.5rem;
+        overflow-x: auto;
+      }
+      table.table {
+        margin-bottom: 0;
+        border-radius: 1rem;
+        overflow: hidden;
+        background: rgba(35,39,43,0.55); /* semi-transparent dark */
+        table-layout: fixed;
+        width: 100%;
+      }
+      thead th {
+        background: linear-gradient(90deg, rgba(26,35,126,0.85) 0%, rgba(57,73,171,0.85) 100%);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.92rem;
+        border-bottom: 2px solid #b6c3d1;
+        text-align: center;
+        vertical-align: middle;
+        padding: 0.5rem 0.2rem;
+        white-space: nowrap;
+      }
+      thead th.col-model, tbody td.col-model {
+        width: 240px;
+        min-width: 200px;
+        max-width: 340px;
+      }
+      thead th.col-mean, tbody td.col-mean {
+        min-width: 120px;
+        max-width: 160px;
+      }
+      tbody td {
+        text-align: center;
+        vertical-align: middle;
+        background: rgba(35,39,43,0.55);
+        color: #f1f5f9;
+        font-size: 0.91rem;
+        padding: 0.4rem 0.2rem;
+        border-bottom: 1px solid #3949ab22;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      tbody td.col-model {
+        width: 240px;
+        min-width: 200px;
+        max-width: 340px;
+        white-space: normal;
+        text-overflow: initial;
+        overflow: visible;
+        word-break: break-word;
+      }
+      tbody td.col-mean {
+        background: linear-gradient(90deg, rgba(255,224,130,0.85) 0%, rgba(255,213,79,0.85) 100%) !important;
+        color: #1a237e !important;
+        font-weight: 700;
+        font-size: 1.01rem;
+        border-bottom: 1px solid #ffd54f;
+        box-shadow: 0 0 0 1px #ffd54f33;
+      }
+      tbody tr:hover td {
+        background: rgba(57,73,171,0.85) !important;
+        color: #fff;
+        transition: background 0.2s, color 0.2s;
+      }
+      tbody tr:hover td.col-mean {
+        background: linear-gradient(90deg, rgba(255,224,130,0.85) 0%, rgba(255,213,79,0.85) 100%) !important;
+        color: #1a237e !important;
+      }
+      .table-striped > tbody > tr:nth-of-type(odd) > td {
+        background: rgba(44,47,54,0.55);
+      }
+      .table-striped > tbody > tr:nth-of-type(even) > td {
+        background: rgba(35,39,43,0.55);
+      }
+      .highlight-row {
+        background: linear-gradient(90deg, rgba(227,234,255,0.85) 0%, rgba(199,210,254,0.85) 100%) !important;
+        color: #1a237e !important;
+        font-weight: 700;
+        font-size: 1.01rem;
+      }
+      thead th, tbody td {
+        min-width: 80px;
+        max-width: 180px;
+        white-space: normal;
+        word-break: break-word;
+        text-overflow: initial;
+        overflow: visible;
+      }
+      @media (max-width: 991px) {
+        .container {
+          padding: 1rem 0.1rem;
+        }
+        .table-responsive {
+          padding: 0.2rem;
+        }
+        table {
+          font-size: 0.85rem;
+        }
+      }
+      @media (max-width: 600px) {
+        .results-header { font-size: 1.1rem; }
+        .table-responsive { padding: 0; }
+        table, thead, tbody, th, td, tr { font-size: 0.78rem; }
+      }
+    </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-center results-header">Jaki samochód jest dla ciebie najbardziej odpowiedni</h2>
+    <div class="row mb-3">
+      <div class="col-md-4 mb-2 mb-md-0">
+        <input id="filter-make" type="text" class="form-control" placeholder="Filtruj po marce...">
+      </div>
+      <div class="col-md-4">
+        <input id="filter-model" type="text" class="form-control" placeholder="Filtruj po modelu...">
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-dark table-striped align-middle" id="results-table">
+        <thead>
+          <tr>
+            <th>Marka</th>
+            <th class="col-model">Model</th>
+            <th class="col-mean">Dopasowanie</th>
+            <th>Silnik</th>
+            <th>Skrz. Biegów</th>
+            <th>Napęd</th>
+            <th>Karoseria</th>
+            <th>Widoczność</th>
+            <th>Ergonomia</th>
+            <th>Klimatyz.</th>
+            <th>Wygłusz.</th>
+            <th>Przestrz.</th>
+            <th>Koszt utrzym.</th>
+            <th>Jakość/Cena</th>
+            <th>Drobne Ust.</th>
+            <th>Duże Ust.</th>
+            <th>Cena min</th>
+            <th>Cena max</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% csrf_token %}
+          {% if d %}
+            {% for i in d %}
+              <tr{% if forloop.first %} class="highlight-row"{% endif %}>
+                <td>{{i.make}}</td>
+                <td class="col-model" data-model="{{i.model|escape}}">{{i.model}}</td>
+                <td class="col-mean">{{i.mean}}</td>
+                <td>{{i.engine_weight}}</td>
+                <td>{{i.gearbox_weight}}</td>
+                <td>{{i.drivetrain_weight}}</td>
+                <td>{{i.exterior_weight}}</td>
+                <td>{{i.visibility_weight}}</td>
+                <td>{{i.ergonomics_weight}}</td>
+                <td>{{i.ac_weight}}</td>
+                <td>{{i.loudness_weight}}</td>
+                <td>{{i.space_weight}}</td>
+                <td>{{i.maint_cost_weight}}</td>
+                <td>{{i.price_quality_weight}}</td>
+                <td>{{i.reliability_small_weight}}</td>
+                <td>{{i.reliability_big_weight}}</td>
+                <td>{{ i.price_min }}</td>
+                <td>{{ i.price_max }}</td>
+              </tr>
+            {% endfor %}
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Simple client-side filter for make/model columns
+    document.addEventListener('DOMContentLoaded', function() {
+      const makeInput = document.getElementById('filter-make');
+      const modelInput = document.getElementById('filter-model');
+      const table = document.getElementById('results-table');
+      const rows = table.querySelectorAll('tbody tr');
+      function filterTable() {
+        const makeVal = makeInput.value.trim().toLowerCase();
+        const modelVal = modelInput.value.trim().toLowerCase();
+        rows.forEach(row => {
+          const make = row.children[0].textContent.toLowerCase();
+          const model = row.children[1].textContent.toLowerCase();
+          const show = make.includes(makeVal) && model.includes(modelVal);
+          row.style.display = show ? '' : 'none';
+        });
+      }
+      makeInput.addEventListener('input', filterTable);
+      modelInput.addEventListener('input', filterTable);
+    });
+  </script>
+</body>
+</html>

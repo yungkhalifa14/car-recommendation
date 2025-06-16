@@ -1,0 +1,18 @@
+import pandas as pd
+
+# Load the CSV
+df = pd.read_csv('data/CarDB_fixed.csv')
+
+# Split the 'price' column into two new columns
+df[['price_min', 'price_max']] = df['price'].str.split('-', n=1, expand=True)
+
+# Remove the original 'price' column
+df = df.drop(columns=['price'])
+
+# Optional: Move new columns to the end (or wherever you want)
+# df = df[[col for col in df.columns if col not in ['price_min', 'price_max']] + ['price_min', 'price_max']]
+
+# Overwrite the original file
+df.to_csv('CarDB_fixed.csv', index=False)
+
+print("Done! Overwritten CarDB_fixed.csv")

@@ -15,21 +15,6 @@ from bs4 import BeautifulSoup
 
 
 def car_input(request):  # Renamed from prioinput
-    field_images = {
-        'Silnik': 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80',
-        'Skrzynia Biegów': 'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=600&q=80',
-        'Napęd': 'https://images.unsplash.com/photo-1465146344425-f00d5f8b7885?auto=format&fit=crop&w=600&q=80',
-        'Karoseria': 'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=600&q=80',
-        'Widoczność': 'https://images.unsplash.com/photo-1461632830798-3adb3034e4c8?auto=format&fit=crop&w=600&q=80',
-        'Ergonomia': 'https://images.unsplash.com/photo-1511918984145-48de785d4c4e?auto=format&fit=crop&w=600&q=80',
-        'Klimatyzacja': 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80',
-        'Wyciszenie': 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80',
-        'Przestrzeń': 'https://images.unsplash.com/photo-1503736318-4c8f8e92946d?auto=format&fit=crop&w=600&q=80',
-        'Koszt utrzymania': 'https://images.unsplash.com/photo-1503736318-4c8f8e92946d?auto=format&fit=crop&w=600&q=80',
-        'Jakość/Cena': 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80',
-        'Drobne usterki': 'https://images.unsplash.com/photo-1465101178521-c1a9136a3b99?auto=format&fit=crop&w=600&q=80',
-        'Duże userki': 'https://images.unsplash.com/photo-1465101178521-c1a9136a3b99?auto=format&fit=crop&w=600&q=80',
-    }
     if request.method == 'POST':
         form = forms.CarPreferencesForm(request.POST, request.FILES)
         if form.is_valid():
@@ -124,7 +109,7 @@ def car_input(request):  # Renamed from prioinput
             return HttpResponseRedirect('results/')  # Updated URL
     else:
         form = forms.CarPreferencesForm()
-    return render(request, 'cars/car_input.html', {'form': form, 'field_images': field_images})
+    return render(request, 'cars/car_input.html', {'form': form})
 
 def car_results(request):  # Renamed from resultlist
     context = request.session['context']

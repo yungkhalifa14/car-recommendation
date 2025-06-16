@@ -35,7 +35,7 @@ environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
 SECRET_KEY = env('SECRET_KEY', default='dev-insecure-key')  # Allow default for local dev
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = env('DEBUG', default=True)  # Enable debug for local dev
+DEBUG = True  # Force debug for development environment
 
 # Set allowed hosts for production and development
 ALLOWED_HOSTS = [
