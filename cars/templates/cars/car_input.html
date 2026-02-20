@@ -484,14 +484,10 @@
             step.addEventListener('click', function(e) {
               if (idx === current) {
                 if (e.target.type === 'radio') {
-                  // Save value for summary
                   selectedValues[e.target.name] = e.target.value;
-                  // Find which summary index to animate
                   const changedIdx = fieldNames.findIndex(n => n === e.target.name);
                   updateSummary(changedIdx);
-                  // Animate current field out to right
                   step.classList.add('anim-out-right');
-                  // Animate next field in (slide up)
                   if (steps[current + 1]) {
                     const nextStep = steps[current + 1];
                     nextStep.classList.remove('pre-in-up');
@@ -503,11 +499,16 @@
                     if (steps[current + 1]) {
                       steps[current + 1].classList.remove('anim-in-up');
                     }
-                    current = Math.min(current + 1, steps.length - 1);
-                    showSteps();
-                    // If last field, show restart button
+                    // If last field, hide it after animation
                     if (current === steps.length - 1) {
+                      step.style.display = 'none';
                       restartBtn.style.display = 'block';
+                    } else {
+                      current = Math.min(current + 1, steps.length - 1);
+                      showSteps();
+                      if (current === steps.length - 1) {
+                        restartBtn.style.display = 'block';
+                      }
                     }
                   }, 380);
                 }

@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'cars',  # Change from 'cars4you' to 'cars'
     'widget_tweaks',  # Added 'widget_tweaks' here
+    'django.contrib.humanize',  # Added for intcomma and humanize filters
 ]
 
 MIDDLEWARE = [

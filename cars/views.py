@@ -1,14 +1,13 @@
 from django.shortcuts import render,redirect
-from . models import YourPref, Car
-from django.contrib.auth.decorators import login_required
-from django.urls import reverse
 from . import forms
 import pandas as pd
 from pulp import *
-from django.shortcuts import HttpResponse,HttpResponseRedirect
+from django.shortcuts import HttpResponseRedirect, render, redirect
 import json
-import requests
-from bs4 import BeautifulSoup
+from .car_data_processing import get_car_details_dict
+from collections import defaultdict
+import csv
+from django.core.paginator import Paginator
 
 # Create your views here.
 
@@ -102,7 +101,7 @@ def car_input(request):  # Renamed from prioinput
             json_records = carsnorm.sort_values(by=['mean'], ascending=0).to_json(orient='records')
             json_records = carsnorm.sort_values(by=['mean'],ascending=0).to_json(orient ='records') 
 
-            data = [] 
+            # geeks_object = carsnorm.sort_values(by=['mean'],ascending=0).to_html()
             data = json.loads(json_records)
             context = {'d': data}
             request.session['context']=context
@@ -111,9 +110,65 @@ def car_input(request):  # Renamed from prioinput
         form = forms.CarPreferencesForm()
     return render(request, 'cars/car_input.html', {'form': form})
 
+def normalize_key(make, model):
+    """
+    Normalize make and model strings for consistent dictionary key usage.
+    """
+    return (str(make).strip().lower(), str(model).strip().lower())
+
 def car_results(request):  # Renamed from resultlist
-    context = request.session['context']
-    return render(request, 'cars/car_results.html', context)
+    """
+    View to display car results based on user preferences.
 
+    Parameters:
+        request (HttpRequest): The HTTP request object containing session data.
 
+    Returns:
+        HttpResponse: Renders the 'cars/car_results.html' template with car data context,
+                      or redirects to 'car_input' if context is missing.
+    """
+    context = request.session.get('context')
+    if context is None:
+        return redirect('car_input')  # or render an error page if preferred
+    car_details_dict = get_car_details_dict()
+    # Normalize keys in car_details_dict
+    norm_car_details_dict = {normalize_key(k[0], k[1]): v for k, v in car_details_dict.items()}
+    # Load photo matches (allow multiple images per car)
+    photo_matches = defaultdict(list)
+    with open("data/car_photo_matches.csv", newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            key = (row['make'].strip().lower(), row['model'].strip().lower())
+            photo_matches[key].append(row['filename'])
 
+    for car in context['d']:
+        key = normalize_key(car['make'], car['model'])
+        details = norm_car_details_dict.get(key, {})
+        if not details:
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.debug(f"No details found for: {car['make']} | {car['model']} | key: {key}")
+        car['drivetrain_type'] = details.get('drivetrain_type', '-')
+        car['fuel_type'] = details.get('fuel_type', '-')
+        car['fuel_economy'] = details.get('fuel_economy', '-')
+        car['body_type'] = details.get('body_type', '-')
+        car['year'] = details.get('year', '-')
+        car['description'] = details.get('description', '-')
+        # Set photo_urls from match file if available
+        if key in photo_matches:
+            car['photo_urls'] = [f"car_photos/{fname}" for fname in photo_matches[key]]
+        else:
+            car['photo_urls'] = []
+        car['photo_url'] = car['photo_urls'][0] if car['photo_urls'] else ''
+
+    # PAGINATION LOGIC
+    d = context['d']
+    page_number = request.GET.get('page', 1)
+    paginator = Paginator(d, 10)  # 10 results per page
+    page_obj = paginator.get_page(page_number)
+
+    return render(request, 'cars/car_results.html', {
+        'page_obj': page_obj,
+        'paginator': paginator,
+        'd': page_obj.object_list,  # for compatibility if needed
+    })

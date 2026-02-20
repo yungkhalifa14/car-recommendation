@@ -1,0 +1,14 @@
+[
+  {
+    "make": "Abarth",
+    "model": "500 I",
+    "photo_url": "static/car_photos/abarth_500_i_1.jpg",
+    "drivetrain_type": "FWD",
+    "fuel_type": "Petrol",
+    "fuel_economy": 6.0,
+    "body_type": "Hatchback",
+    "year": 2010,
+    "description": "A sporty compact car with Italian style and performance."
+  }
+  // ...add more car details as needed...
+]

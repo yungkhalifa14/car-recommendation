@@ -1,3 +1,6 @@
+{% load static %}
+{% load humanize %}
+{% load space_thousands %}
 {# cars/templates/cars/car_results.html -- Car results table for the 'cars' app #}
 <!DOCTYPE html>
 <html lang="pl">
@@ -55,14 +58,35 @@
         padding: 0.5rem 0.2rem;
         white-space: nowrap;
       }
+      thead th:first-child, tbody td:first-child {
+        width: 140px;
+        min-width: 20px;
+        max-width: 150px;
+      }
       thead th.col-model, tbody td.col-model {
-        width: 240px;
-        min-width: 200px;
-        max-width: 340px;
+        width: 158px;
+        min-width: 115px;
+        max-width: 202px;
       }
       thead th.col-mean, tbody td.col-mean {
-        min-width: 120px;
-        max-width: 160px;
+        width: 126px;
+        min-width: 68px;
+        max-width: 126px;
+      }
+      thead th.col-photo, tbody td.col-photo {
+        width: 500px;
+        min-width: 360px;
+        max-width: 600px;
+      }
+      thead th.col-price-min, tbody td.col-price-min {
+        width: 87px;
+        min-width: 57px;
+        max-width: 105px;
+      }
+      thead th.col-price-max, tbody td.col-price-max {
+        width: 87px;
+        min-width: 57px;
+        max-width: 105px;
       }
       tbody td {
         text-align: center;
@@ -75,6 +99,7 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        height: 240px;
       }
       tbody td.col-model {
         width: 240px;
@@ -93,34 +118,11 @@
         border-bottom: 1px solid #ffd54f;
         box-shadow: 0 0 0 1px #ffd54f33;
       }
-      tbody tr:hover td {
-        background: rgba(57,73,171,0.85) !important;
-        color: #fff;
-        transition: background 0.2s, color 0.2s;
-      }
-      tbody tr:hover td.col-mean {
-        background: linear-gradient(90deg, rgba(255,224,130,0.85) 0%, rgba(255,213,79,0.85) 100%) !important;
-        color: #1a237e !important;
-      }
       .table-striped > tbody > tr:nth-of-type(odd) > td {
         background: rgba(44,47,54,0.55);
       }
       .table-striped > tbody > tr:nth-of-type(even) > td {
         background: rgba(35,39,43,0.55);
-      }
-      .highlight-row {
-        background: linear-gradient(90deg, rgba(227,234,255,0.85) 0%, rgba(199,210,254,0.85) 100%) !important;
-        color: #1a237e !important;
-        font-weight: 700;
-        font-size: 1.01rem;
-      }
-      thead th, tbody td {
-        min-width: 80px;
-        max-width: 180px;
-        white-space: normal;
-        word-break: break-word;
-        text-overflow: initial;
-        overflow: visible;
       }
       @media (max-width: 991px) {
         .container {
@@ -143,14 +145,12 @@
 <body>
   <div class="container">
     <h2 class="text-center results-header">Jaki samochód jest dla ciebie najbardziej odpowiedni</h2>
-    <div class="row mb-3">
-      <div class="col-md-4 mb-2 mb-md-0">
-        <input id="filter-make" type="text" class="form-control" placeholder="Filtruj po marce...">
+    <div class="row mb-3 justify-content-center">
+        <div class="col-12 col-md-6 d-flex justify-content-center gap-2">
+          <input id="filter-make" type="text" class="form-control" placeholder="Filtruj po marce..." style="max-width: 220px;">
+          <input id="filter-model" type="text" class="form-control" placeholder="Filtruj po modelu..." style="max-width: 220px;">
+        </div>
       </div>
-      <div class="col-md-4">
-        <input id="filter-model" type="text" class="form-control" placeholder="Filtruj po modelu...">
-      </div>
-    </div>
     <div class="table-responsive">
       <table class="table table-dark table-striped align-middle" id="results-table">
         <thead>
@@ -158,74 +158,168 @@
             <th>Marka</th>
             <th class="col-model">Model</th>
             <th class="col-mean">Dopasowanie</th>
-            <th>Silnik</th>
-            <th>Skrz. Biegów</th>
-            <th>Napęd</th>
-            <th>Karoseria</th>
-            <th>Widoczność</th>
-            <th>Ergonomia</th>
-            <th>Klimatyz.</th>
-            <th>Wygłusz.</th>
-            <th>Przestrz.</th>
-            <th>Koszt utrzym.</th>
-            <th>Jakość/Cena</th>
-            <th>Drobne Ust.</th>
-            <th>Duże Ust.</th>
-            <th>Cena min</th>
-            <th>Cena max</th>
+            <th class="col-photo">Zdjęcie</th>
+            <th>Szczegóły</th>
+            <th class="col-price-min">Cena min</th>
+            <th class="col-price-max">Cena max</th>
           </tr>
         </thead>
         <tbody>
           {% csrf_token %}
-          {% if d %}
-            {% for i in d %}
-              <tr{% if forloop.first %} class="highlight-row"{% endif %}>
+          {% if page_obj %}
+            {% for i in page_obj %}
+              <tr class="car-row{% if forloop.first %} highlight-row{% endif %}" style="cursor:pointer;">
                 <td>{{i.make}}</td>
                 <td class="col-model" data-model="{{i.model|escape}}">{{i.model}}</td>
                 <td class="col-mean">{{i.mean}}</td>
-                <td>{{i.engine_weight}}</td>
-                <td>{{i.gearbox_weight}}</td>
-                <td>{{i.drivetrain_weight}}</td>
-                <td>{{i.exterior_weight}}</td>
-                <td>{{i.visibility_weight}}</td>
-                <td>{{i.ergonomics_weight}}</td>
-                <td>{{i.ac_weight}}</td>
-                <td>{{i.loudness_weight}}</td>
-                <td>{{i.space_weight}}</td>
-                <td>{{i.maint_cost_weight}}</td>
-                <td>{{i.price_quality_weight}}</td>
-                <td>{{i.reliability_small_weight}}</td>
-                <td>{{i.reliability_big_weight}}</td>
-                <td>{{ i.price_min }}</td>
-                <td>{{ i.price_max }}</td>
+                <td class="col-photo">
+                  {% if i.photo_urls and i.photo_urls|length > 0 %}
+                    <div style="position:relative;display:inline-block;">
+                      <img src="{% static i.photo_urls.0 %}" alt="{{i.make}} {{i.model}}" class="car-photo" id="car-photo-{{ forloop.counter0 }}" style="max-width:100px;max-height:70px;border-radius:0.5rem;box-shadow:0 2px 8px #b6c3d1;">
+                      <button type="button" class="btn btn-sm btn-light photo-next-btn" data-photo-idx="{{ forloop.counter0 }}" style="position:absolute;right:4px;bottom:4px;padding:1px 6px;z-index:2;">&gt;</button>
+                    </div>{% with photo_id="photos_"|add:forloop.counter0 %}{{ i.photo_urls|json_script:photo_id }}{% endwith %}
+                  {% else %}
+                    <span style="color:#888;font-size:0.95em;">Brak zdjęcia</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <ul class="list-unstyled mb-0" style="font-size:0.98em;">
+                    <li><b>Napęd:</b> {{i.drivetrain_type|default:'-'}} </li>
+                    <li><b>Rodzaj paliwa:</b> {{i.fuel_type|default:'-'}} </li>
+                    <li><b>Spalanie:</b> {{i.fuel_economy|default:'-'}} l/100km</li>
+                    <li><b>Typ nadwozia:</b> {{i.body_type|default:'-'}} </li>
+                    <li><b>Rok produkcji:</b> {{i.year|default:'-'}} </li>
+                    <li><b>Opis:</b> {{i.description|default:'Brak dodatkowych informacji.'}} </li>
+                  </ul>
+                </td>
+                <td class="col-price-min">
+                  {% if i.price_min is not None %}
+                    {{ i.price_min|floatformat:"0"|space_thousands }}
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+                <td class="col-price-max">
+                  {% if i.price_max is not None %}
+                    {{ i.price_max|floatformat:"0"|space_thousands }}
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
               </tr>
             {% endfor %}
           {% endif %}
         </tbody>
       </table>
     </div>
+    <div class="d-flex justify-content-center mt-3">
+      {% if paginator.num_pages > 1 %}
+      <nav>
+        <ul class="pagination">
+          {# Always show first page #}
+          {% if page_obj.number > 3 %}
+            <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+            <li class="page-item disabled"><span class="page-link">...</span></li>
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.number|add:'-1' }}">{{ page_obj.number|add:'-1' }}</a></li>
+            <li class="page-item active"><a class="page-link" href="#">{{ page_obj.number }}</a></li>
+            {% if page_obj.number < paginator.num_pages %}
+              <li class="page-item"><a class="page-link" href="?page={{ page_obj.number|add:'1' }}">{{ page_obj.number|add:'1' }}</a></li>
+            {% endif %}
+          {% elif page_obj.number == 3 %}
+            <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+            <li class="page-item"><a class="page-link" href="?page=2">2</a></li>
+            <li class="page-item active"><a class="page-link" href="#">3</a></li>
+            {% if paginator.num_pages >= 4 %}
+              <li class="page-item"><a class="page-link" href="?page=4">4</a></li>
+            {% endif %}
+          {% else %}
+            {% for num in "123" %}
+              {% if paginator.num_pages >= num|add:"0" %}
+                {% if page_obj.number == num|add:"0" %}
+                  <li class="page-item active"><a class="page-link" href="#">{{ num|add:"0" }}</a></li>
+                {% else %}
+                  <li class="page-item"><a class="page-link" href="?page={{ num|add:"0" }}">{{ num|add:"0" }}</a></li>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          {# Next button #}
+          {% if page_obj.has_next %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+            </li>
+          {% else %}
+            <li class="page-item disabled"><a class="page-link" href="#">Next</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+    </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // Simple client-side filter for make/model columns
+    // Improved client-side filter for make/model columns
     document.addEventListener('DOMContentLoaded', function() {
       const makeInput = document.getElementById('filter-make');
       const modelInput = document.getElementById('filter-model');
       const table = document.getElementById('results-table');
-      const rows = table.querySelectorAll('tbody tr');
       function filterTable() {
         const makeVal = makeInput.value.trim().toLowerCase();
         const modelVal = modelInput.value.trim().toLowerCase();
-        rows.forEach(row => {
+        const carRows = table.querySelectorAll('tbody tr.car-row');
+        carRows.forEach(row => {
           const make = row.children[0].textContent.toLowerCase();
           const model = row.children[1].textContent.toLowerCase();
           const show = make.includes(makeVal) && model.includes(modelVal);
           row.style.display = show ? '' : 'none';
+          // Always hide/show the details row together
+          const detailsRow = row.nextElementSibling;
+          if (detailsRow && detailsRow.classList.contains('car-details-row')) {
+            detailsRow.style.display = show ? 'none' : 'none'; // always hide details on filter
+            if (!show) detailsRow.style.display = 'none';
+          }
         });
       }
       makeInput.addEventListener('input', filterTable);
       modelInput.addEventListener('input', filterTable);
+
+      // Expand/collapse row logic
+      const carRows = document.querySelectorAll('.car-row');
+      carRows.forEach((row, idx) => {
+        row.addEventListener('click', function() {
+          const detailsRow = row.nextElementSibling;
+          if (detailsRow && detailsRow.classList.contains('car-details-row')) {
+            if (detailsRow.style.display === 'none' || detailsRow.style.display === '') {
+              detailsRow.style.display = 'table-row';
+            } else {
+              detailsRow.style.display = 'none';
+            }
+          }
+        });
+      });
     });
   </script>
+  <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.photo-next-btn').forEach(function(btn) {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            var idx = btn.getAttribute('data-photo-idx');
+            var img = document.getElementById('car-photo-' + idx);
+            var photos = JSON.parse(document.getElementById('photos_' + idx).textContent);
+            var currentSrc = img.getAttribute('src');
+            // Remove static prefix if present
+            var staticPrefix = img.getAttribute('src').replace(/^.*\/static\//, '');
+            var currentIndex = photos.findIndex(function(p) {
+              return currentSrc.endsWith(p) || staticPrefix === p;
+            });
+            var nextIndex = (currentIndex + 1) % photos.length;
+            img.setAttribute('src', '/static/' + photos[nextIndex]);
+            // Debug: log to browser console
+            console.log('Photo button clicked for idx:', idx, 'Next photo:', photos[nextIndex]);
+          });
+        });
+      });
+    </script>
 </body>
 </html>
